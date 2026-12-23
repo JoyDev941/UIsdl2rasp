@@ -1,23 +1,37 @@
-#include <SDL2/SDL.h>
+#include <SDL.h>
+#include <stdio.h>
 
 int main(int argc, char* argv[])
 {
-    SDL_Init(SDL_INIT_VIDEO);
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        printf("SDL Error: %s\n", SDL_GetError());
+        return 1;
+    }
 
     SDL_Window* window = SDL_CreateWindow(
         "NexPlayer",
-        SDL_WINDOWPOS_UNDEFINED,
-        SDL_WINDOWPOS_UNDEFINED,
-        320,
-        240,
-        SDL_WINDOW_FULLSCREEN
+        SDL_WINDOWPOS_CENTERED,
+        SDL_WINDOWPOS_CENTERED,
+        640,
+        480,
+        SDL_WINDOW_SHOWN
     );
+
+    if (!window) {
+        printf("Window Error: %s\n", SDL_GetError());
+        return 1;
+    }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(
         window,
         -1,
-        SDL_RENDERER_ACCELERATED
+        SDL_RENDERER_SOFTWARE
     );
+
+    if (!renderer) {
+        printf("Renderer Error: %s\n", SDL_GetError());
+        return 1;
+    }
 
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
     SDL_RenderClear(renderer);

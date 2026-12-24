@@ -1,3 +1,3 @@
 #!/bin/bash
 
-gcc ./src/main.c -o launcher $(sdl2-config --cflags --libs)
+clang ./src/main.c -o launcher $(pkg-config --cflags --libs sdl2 SDL2_image)
